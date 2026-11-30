@@ -16,7 +16,8 @@ public class Admin extends Person {
             "MANAGE_DEPARTMENTS",
             "MANAGE_APPOINTMENTS",
             "VIEW_REPORTS",
-            "VIEW_MEDICAL_RECORDS"
+            "VIEW_MEDICAL_RECORDS",
+            "PROFILE"
         };
     }
 }
