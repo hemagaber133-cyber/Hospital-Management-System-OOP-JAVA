@@ -8,7 +8,7 @@ public class Department implements Serializable {
     
     private static final long serialVersionUID = 1L;
     
-    private String deptId;
+    private final deptid;
     private String deptName;
     private String description;
     private ArrayList<String> doctorIds;
@@ -31,7 +31,6 @@ public class Department implements Serializable {
     }
 
     public String getDeptId() { return deptId; }
-    public void setDeptId(String deptId) { this.deptId = deptId; }
 
     public String getDeptName() { return deptName; }
     public void setDeptName(String deptName) { this.deptName = deptName; }
