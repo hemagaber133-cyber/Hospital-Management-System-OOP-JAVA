@@ -18,7 +18,7 @@ public class Doctor extends Person {
 
     @Override
     public String[] getPermissions() {
-        return new String[] { "APPOINTMENTS", "MEDICAL_RECORDS", "PROFILE" };
+        return new String[] { "MANAGE_APPOINTMENTS", "VIEW_MEDICAL_RECORDS", "PROFILE" };
     }
 
     // Getters & Setters
