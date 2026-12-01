@@ -8,7 +8,7 @@ public class Department implements Serializable {
     
     private static final long serialVersionUID = 1L;
     
-    private final String deptid;
+    private final String deptId;
     private String deptName;
     private String description;
     private ArrayList<String> doctorIds;
