@@ -3,7 +3,8 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 public class Appointment implements Serializable {
-    private String appointmentId;
+    private static final long serialVersionUID = 1L;
+    private final String appointmentId;
     private String patientId;
     private String doctorId;
     private LocalDate date;
@@ -20,9 +21,6 @@ public class Appointment implements Serializable {
     }
     public String getAppointmentId() {
         return appointmentId;
-    }
-    public void setAppointmentId(String appointmentId) {
-        this.appointmentId = appointmentId;
     }
     public String getPatientId() {
         return patientId;
@@ -53,5 +51,9 @@ public class Appointment implements Serializable {
     }
     public void setStatus(String status) {
         this.status = status;
+    }
+    @Override
+    public String toString() {
+        return appointmentId + " - " + doctorId + " - " + date + " " + time + " (" + status + ")";
     }
 }
