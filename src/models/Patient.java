@@ -1,6 +1,9 @@
 package models;
 
 public class Patient extends Person {
+
+    private static final long serialVersionUID = 1L;
+    
     private int age;
     private String gender;
     private String bloodType;
@@ -40,6 +43,14 @@ public class Patient extends Person {
 
     @Override
     public String[] getPermissions() {
-        return new String[]{"VIEW_APPOINTMENTS", "VIEW_MEDICAL_RECORDS", "PROFILE"};
+        return new String[] {
+            "MANAGE_USERS",
+            "MANAGE_DEPARTMENTS",
+            "MANAGE_APPOINTMENTS",
+            "VIEW_REPORTS",
+            "VIEW_MEDICAL_RECORDS",
+            "PROFILE"
+        };
     }
 }
+   
