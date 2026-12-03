@@ -2,6 +2,8 @@
 package models;
 
 public class Employee extends Person {
+
+    private static final long serialVersionUID = 1L;
     private String shift;
 
     public Employee(String id, String name, String phone, String email,
@@ -20,6 +22,14 @@ public class Employee extends Person {
 
     @Override
     public String[] getPermissions() {
-        return new String[]{"APPOINTMENTS", "PROFILE"};
+        return new String[] {
+            "MANAGE_USERS",
+            "MANAGE_DEPARTMENTS",
+            "MANAGE_APPOINTMENTS",
+            "VIEW_REPORTS",
+            "VIEW_MEDICAL_RECORDS",
+            "PROFILE"
+        };
     }
 }
+   
