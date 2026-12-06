@@ -44,10 +44,7 @@ public class Patient extends Person {
     @Override
     public String[] getPermissions() {
         return new String[] {
-            "MANAGE_USERS",
-            "MANAGE_DEPARTMENTS",
             "MANAGE_APPOINTMENTS",
-            "VIEW_REPORTS",
             "VIEW_MEDICAL_RECORDS",
             "PROFILE"
         };
