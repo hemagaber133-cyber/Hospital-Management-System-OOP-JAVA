@@ -61,7 +61,7 @@ public class AppointmentPanel extends JPanel {
         JButton btnBook = UIStyle.createPrimaryButton("Book Appointment");
         JButton btnUpdateStatus = UIStyle.createPrimaryButton("Update Status");
         JButton btnCancel = UIStyle.createDangerButton("Cancel Appointment");
-        JButton btnClear = UIStyle.createSidebarButton("Clear");
+        JButton btnClear = UIStyle.createPrimaryButton("Clear");
         btnBook.addActionListener(e -> bookAppointment());
         btnUpdateStatus.addActionListener(e -> updateSelectedStatus());
         btnCancel.addActionListener(e -> cancelSelectedAppointment());
