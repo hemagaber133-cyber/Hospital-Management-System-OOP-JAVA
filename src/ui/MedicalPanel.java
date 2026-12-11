@@ -227,6 +227,7 @@ public class MedicalPanel extends JPanel {
         for (MedicalRecord record : data.medicalRecords) {
             if (record.getRecordId().equals(recordId)) {
                 txtRecordId.setText(record.getRecordId());
+                txtRecordId.setEditable(false);
                 selectPatient(record.getPatientId());
                 txtSymptoms.setText(record.getSymptoms());
                 txtDiagnosis.setText(record.getDiagnosis());
