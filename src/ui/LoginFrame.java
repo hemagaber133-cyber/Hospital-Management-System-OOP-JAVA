@@ -1,4 +1,4 @@
-//Alaa Osama
+// Alaa Osama & Abdelrahim Gaber
 package ui;
 
 
@@ -8,6 +8,7 @@ import models.Person;
 import storage.HospitalData;
 
 public class LoginFrame extends JFrame {
+
     
     private HospitalData data;
     private JTextField txtUsername;
@@ -135,3 +136,5 @@ public class LoginFrame extends JFrame {
         );
     }
 }
+
+      
