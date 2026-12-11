@@ -1,4 +1,4 @@
-// Alaa Osama & Abdelrahim Gaber
+// Alaa Osama 
 package ui;
 
 
@@ -19,16 +19,16 @@ public class LoginFrame extends JFrame {
 
         this.data = data;
 
-        setTitle("Hospital Management System - Login");
-        setSize(450, 350);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-        setResizable(false);
+    setTitle("Hospital Management System - Login");
+    setSize(450, 350);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setLocationRelativeTo(null);
+    setResizable(false);
 
         
-        JPanel mainPanel = new JPanel();
-        mainPanel.setLayout(new GridBagLayout());
-        mainPanel.setBackground(new Color(240, 245, 250));
+     JPanel mainPanel = new JPanel();
+     mainPanel.setLayout(new GridBagLayout());
+     mainPanel.setBackground(UIStyle.BG_COLOR);
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
@@ -39,8 +39,8 @@ public class LoginFrame extends JFrame {
             SwingConstants.CENTER
         );
         
-        lblTitle.setFont(new Font("Arial", Font.BOLD, 22));
-        lblTitle.setForeground(new Color(20, 70, 120));
+        lblTitle.setFont(UIStyle.HEADER_FONT);
+        lblTitle.setForeground(UIStyle.PRIMARY_COLOR);
         
         gbc.gridx = 0;
         gbc.gridy = 0;
@@ -48,7 +48,7 @@ public class LoginFrame extends JFrame {
         mainPanel.add(lblTitle, gbc);
         
         JLabel lblUsername = new JLabel("Username:");
-        lblUsername.setFont(new Font("Arial", Font.PLAIN, 15));
+        lblUsername.setFont(UIStyle.REGULAR_FONT);
         
         gbc.gridx = 0;
         gbc.gridy = 1;
@@ -62,7 +62,7 @@ public class LoginFrame extends JFrame {
         mainPanel.add(txtUsername, gbc);
         
         JLabel lblPassword = new JLabel("Password:");
-        lblPassword.setFont(new Font("Arial", Font.PLAIN, 15));
+        lblPassword.setFont(UIStyle.REGULAR_FONT);
 
         gbc.gridx = 0;
         gbc.gridy = 2;
@@ -75,13 +75,7 @@ public class LoginFrame extends JFrame {
         mainPanel.add(txtPassword, gbc);
 
         
-        btnLogin = new JButton("Login");
-
-        btnLogin.setFont(new Font("Arial", Font.BOLD, 16));
-        btnLogin.setBackground(new Color(20, 70, 120));
-        btnLogin.setForeground(Color.WHITE);
-        btnLogin.setFocusPainted(false);
-        
+        btnLogin = UIStyle.createPrimaryButton("Login");
         gbc.gridx = 0;
         gbc.gridy = 3;
         gbc.gridwidth = 2;

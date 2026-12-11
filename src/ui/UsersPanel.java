@@ -1,4 +1,4 @@
-// Alaa Osama
+// Ziad mahmoud
 package ui;
 
 import java.awt.BorderLayout;
