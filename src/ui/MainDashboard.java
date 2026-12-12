@@ -52,9 +52,18 @@ public class MainDashboard extends JFrame {
         contentPanel.add(new MedicalPanel(data, currentUser), "VIEW_MEDICAL_RECORDS");
         contentPanel.add(new ReportsPanel(data), "VIEW_REPORTS");
         contentPanel.add(createProfilePanel(), "PROFILE");
+        
 
         // Check Permissions to Show Buttons on Sidebar 
         String[] perms = currentUser.getPermissions();
+        
+        if (Arrays.asList(perms).contains("MANAGE_USERS")) {
+            cardLayout.show(contentPanel, "MANAGE_USERS");
+        } else if (Arrays.asList(perms).contains("MANAGE_APPOINTMENTS") || Arrays.asList(perms).contains("VIEW_APPOINTMENTS")) {
+            cardLayout.show(contentPanel, "MANAGE_APPOINTMENTS");
+        } else {
+            cardLayout.show(contentPanel, "PROFILE");
+        }
         if (Arrays.asList(perms).contains("MANAGE_USERS")) {
             addNavButton(sidebar, "Users Management", "MANAGE_USERS");
         }

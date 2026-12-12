@@ -7,6 +7,10 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 import models.Person;
+import models.Admin;
+import models.Doctor;
+import models.Employee;
+import models.Patient;
 import storage.FileManager;
 import storage.HospitalData;
 
@@ -62,7 +66,7 @@ public class UsersPanel extends JPanel {
         txtPassword = new JPasswordField();
         txtPhone = new JTextField();
         txtEmail = new JTextField();
-        cmbRole = new JComboBox<>(new String[]{"ADMIN", "DOCTOR", "PATIENT"});
+        cmbRole = new JComboBox<>(new String[]{"ADMIN", "DOCTOR", "PATIENT", "EMPLOYEE"});
 
         setFieldFont(txtId, txtName, txtUsername, txtPassword, txtPhone, txtEmail);
         cmbRole.setFont(UIStyle.REGULAR_FONT);
@@ -178,6 +182,7 @@ public class UsersPanel extends JPanel {
                 txtPhone.setText(user.getPhone());
                 txtEmail.setText(user.getEmail());
                 cmbRole.setSelectedItem(user.getRole());
+                cmbRole.setEnabled(false);
                 return;
             }
         }
@@ -229,12 +234,22 @@ public class UsersPanel extends JPanel {
                 return;
             }
         }
-        Person newUser = new Person(id, name, username, password, role, phone, email) {
-            @Override
-            public String[] getPermissions() {
-                throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-            }
-        };
+        Person newUser;
+        switch (role) {
+            case "ADMIN":
+                newUser = new Admin(id, name, phone, email, username, password);
+                break;
+            case "DOCTOR":
+                newUser = new Doctor(id, name, phone, email, username, password, "General", "Unassigned");
+                break;
+            case "PATIENT":
+                newUser = new Patient(id, name, phone, email, username, password, 25, "Not Specified", "O+");
+                break;
+            case "EMPLOYEE":
+            default:
+                newUser = new Employee(id, name, phone, email, username, password, "Morning");
+                break;
+        }
         data.users.add(newUser);
 
         FileManager.saveData(data);
@@ -374,6 +389,7 @@ public class UsersPanel extends JPanel {
         txtPhone.setText("");
         txtEmail.setText("");
         cmbRole.setSelectedIndex(0);
+        cmbRole.setEnabled(true);
         table.clearSelection();
     }
 
